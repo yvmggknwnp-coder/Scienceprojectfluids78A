@@ -1,0 +1,36 @@
+// Update Clicker Game with High Score
+let highscore = 0;
+document.getElementById('clicker').addEventListener('click', ()=>{
+  score++;
+  document.getElementById('score').textContent=score;
+  if(score>highscore){ highscore=score; document.getElementById('highscore').textContent=highscore; }
+});
+
+// Quiz progress bar update
+let totalQuestions=1; let answered=0;
+function checkAnswer(answer){
+  answered++;
+  const result=document.getElementById('quiz-result');
+  if(answer===8){ result.textContent="Correct!"; launchConfetti(); }
+  else{ result.textContent="Try again!"; }
+  const progress = (answered/totalQuestions)*100;
+  document.getElementById('quiz-progress').style.width=progress+'%';
+}
+
+// Confetti animation
+function launchConfetti(){
+  for(let i=0;i<100;i++){
+    const conf = document.createElement('div');
+    conf.style.position='fixed';
+    conf.style.width='5px'; conf.style.height='5px'; conf.style.background=['#ff0','#f00','#0f0','#0ff','#f0f'][Math.floor(Math.random()*5)];
+    conf.style.top='0px'; conf.style.left=Math.random()*window.innerWidth+'px';
+    conf.style.opacity=1;
+    document.body.appendChild(conf);
+    let fall = setInterval(()=>{
+      let top = parseInt(conf.style.top); top+=5;
+      conf.style.top = top+'px';
+      conf.style.opacity -=0.01;
+      if(top>window.innerHeight){ clearInterval(fall); conf.remove(); }
+    },20);
+  }
+}
